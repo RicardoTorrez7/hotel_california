@@ -1,0 +1,78 @@
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-lg border-0 mt-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <a href="/reservations" class="btn btn-outline-secondary btn-sm me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12"></line>
+                                <polyline points="12 19 5 12 12 5"></polyline>
+                            </svg>
+                        </a>
+                        <div>
+                            <h3 class="fw-bold mb-1">Editar Reserva</h3>
+                            <p class="text-muted small mb-0">Modifique los datos de la reserva</p>
+                        </div>
+                    </div>
+                    
+                    <form action="/reservations/edit/<%= reservation.id %>" method="POST">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="client_id" class="form-label small fw-semibold">Cliente <span class="text-danger">*</span></label>
+                                <select name="client_id" id="client_id" class="form-select" required>
+                                    <% clients.forEach(client => { %>
+                                        <option value="<%= client.id %>" <%= client.id === reservation.client_id ? 'selected' : '' %>>
+                                            <%= client.fullname %> - <%= client.cedula %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="room_id" class="form-label small fw-semibold">Habitación <span class="text-danger">*</span></label>
+                                <select name="room_id" id="room_id" class="form-select" required>
+                                    <% rooms.forEach(room => { %>
+                                        <option value="<%= room.id %>" <%= room.id === reservation.room_id ? 'selected' : '' %>>
+                                            #<%= room.number %> - <%= room.type %> ($<%= room.price %>)
+                                        </option>
+                                    <% }); %>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="start_date" class="form-label small fw-semibold">Fecha de Entrada <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="start_date" name="start_date" value="<%= reservation.start_date.toISOString().split('T')[0] %>" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="end_date" class="form-label small fw-semibold">Fecha de Salida <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" id="end_date" name="end_date" value="<%= reservation.end_date.toISOString().split('T')[0] %>" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="total" class="form-label small fw-semibold">Total <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" id="total" name="total" value="<%= reservation.total %>" required min="0" step="0.01">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="status" class="form-label small fw-semibold">Estado <span class="text-danger">*</span></label>
+                                <select name="status" id="status" class="form-select" required>
+                                    <option value="CONFIRMADA" <%= reservation.status === 'CONFIRMADA' ? 'selected' : '' %>>Confirmada</option>
+                                    <option value="CANCELADA" <%= reservation.status === 'CANCELADA' ? 'selected' : '' %>>Cancelada</option>
+                                    <option value="CERRADA" <%= reservation.status === 'CERRADA' ? 'selected' : '' %>>Cerrada</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary flex-fill py-2 fw-semibold">Actualizar Reserva</button>
+                            <a href="/reservations" class="btn btn-outline-secondary py-2 px-4">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,75 @@
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-1">Reservas</h2>
+                    <p class="text-muted mb-0">Gestión de reservas del hotel</p>
+                </div>
+                <% if (user.role === 'Admin' || user.role === 'Operador/Recepción') { %>
+                <a href="/reservations/add" class="btn btn-primary">Nueva Reserva</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Habitación</th>
+                            <th>Entrada</th>
+                            <th>Salida</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <% if (user.role === 'Admin' || user.role === 'Operador/Recepción') { %>
+                            <th class="text-end">Acciones</th>
+                            <% } %>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (reservations.length > 0) { %>
+                            <% reservations.forEach(res => { %>
+                            <tr>
+                                <td><%= res.client_name %></td>
+                                <td>#<%= res.room_number %> - <%= res.room_type %></td>
+                                <td><%= new Date(res.start_date).toLocaleDateString() %></td>
+                                <td><%= new Date(res.end_date).toLocaleDateString() %></td>
+                                <td>$<%= parseFloat(res.total).toFixed(2) %></td>
+                                <td>
+                                    <% if (res.status === 'CONFIRMADA') { %>
+                                        <span class="badge bg-success">Confirmada</span>
+                                    <% } else if (res.status === 'CANCELADA') { %>
+                                        <span class="badge bg-danger">Cancelada</span>
+                                    <% } else { %>
+                                        <span class="badge bg-secondary">Cerrada</span>
+                                    <% } %>
+                                </td>
+                                <% if (user.role === 'Admin' || user.role === 'Operador/Recepción') { %>
+                                <td class="text-end">
+                                    <a href="/reservations/edit/<%= res.id %>" class="btn btn-sm btn-outline-primary me-1">Editar</a>
+                                    <% if (user.role === 'Admin') { %>
+                                    <a href="/reservations/delete/<%= res.id %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar esta reserva?')">Eliminar</a>
+                                    <% } %>
+                                </td>
+                                <% } %>
+                            </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="7" class="text-center py-4 text-muted">No hay reservas registradas</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="/dashboard" class="btn btn-outline-secondary">Volver al Dashboard</a>
+    </div>
+</div>

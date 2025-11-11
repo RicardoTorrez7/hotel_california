@@ -1,0 +1,136 @@
+:root{
+    --hc-bg:#f8fafc;
+    --hc-card:#ffffff;
+    --hc-text:#1e293b;
+    --hc-text-muted:#64748b;
+    --hc-accent:#0ea5e9;
+    --hc-border:#e2e8f0;
+}
+
+body{
+    background:var(--hc-bg);
+    color:var(--hc-text);
+    min-height:100vh;
+}
+
+.card{
+    background:var(--hc-card);
+    border:1px solid var(--hc-border);
+    transition:all 0.3s ease;
+}
+
+.text-muted{
+    color:var(--hc-text-muted)!important;
+}
+
+.hover-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 24px rgba(0,0,0,.1)!important;
+    border-color:#cbd5e1;
+}
+
+.icon-box{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.navbar{
+    background:#ffffff!important;
+    border-bottom:1px solid var(--hc-border);
+    box-shadow:0 1px 3px rgba(0,0,0,.05);
+}
+
+.navbar-brand{
+    color:var(--hc-text)!important;
+    font-weight:600;
+}
+
+.navbar-text{
+    color:var(--hc-text-muted)!important;
+}
+
+.nav-link{
+    color:var(--hc-text)!important;
+}
+
+.btn-primary{
+    background:var(--hc-accent);
+    border-color:var(--hc-accent);
+    transition:all 0.2s ease;
+}
+
+.btn-primary:hover{
+    filter:brightness(1.1);
+    transform:translateY(-1px);
+    box-shadow:0 4px 12px rgba(14,165,233,.3);
+}
+
+.form-control,.form-select{
+    background:#ffffff;
+    border:1px solid var(--hc-border);
+    color:var(--hc-text);
+    transition:border-color 0.2s ease;
+}
+
+.form-control:focus,.form-select:focus{
+    background:#ffffff;
+    border-color:var(--hc-accent);
+    color:var(--hc-text);
+    box-shadow:0 0 0 0.2rem rgba(14,165,233,.15);
+}
+
+.form-control::placeholder{
+    color:#94a3b8;
+}
+
+.input-group-text{
+    background:#f8fafc;
+    border:1px solid var(--hc-border);
+    color:var(--hc-text-muted);
+}
+
+.alert{
+    border:0;
+}
+
+.container a{
+    color:var(--hc-accent);
+    text-decoration:none;
+    transition:color 0.2s ease;
+}
+
+.container a:hover{
+    color:#0284c7;
+}
+
+.badge{
+    font-weight:500;
+}
+
+.shadow-lg{
+    box-shadow:0 10px 40px rgba(0,0,0,.1)!important;
+}
+
+.btn-outline-secondary{
+    border-color:var(--hc-border);
+    color:var(--hc-text);
+}
+
+.btn-outline-secondary:hover{
+    background:#f1f5f9;
+    border-color:#cbd5e1;
+    color:var(--hc-text);
+}
+
+small{
+    color:var(--hc-text-muted);
+}
+
+h1,h2,h3,h4,h5,h6{
+    color:var(--hc-text);
+}
+
+.fw-bold{
+    color:var(--hc-text)!important;
+}
